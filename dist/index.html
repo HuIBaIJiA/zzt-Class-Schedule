@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7b4cf" />
+    <meta name="description" content="A private pink glass schedule and daily planner." />
+    <title>Pink Day · 课程与日常</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-shape shape-one"></span>
+      <span class="ambient-shape shape-two"></span>
+      <span class="ambient-shape shape-three"></span>
+    </div>
+
+    <section class="intro" id="intro" aria-hidden="true"></section>
+
+    <main class="login-stage" id="loginStage">
+      <section class="login-card glass-panel" aria-labelledby="loginTitle">
+        <div class="login-copy">
+          <span class="eyebrow">WELCOME BACK</span>
+          <h1 id="loginTitle">Pink Day</h1>
+          <p>今天也要认真生活哦</p>
+        </div>
+
+        <form id="loginForm" autocomplete="off">
+          <label class="field">
+            <span>用户名</span>
+            <input id="username" name="username" type="text" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <p class="login-message" id="loginMessage" aria-live="polite"></p>
+          <button class="primary-button" id="loginButton" type="button">
+            <span>进入</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="pony-reveal" id="ponyReveal" aria-hidden="true">
+          <canvas id="ponyCanvas" width="474" height="425"></canvas>
+          <p>欢迎宝宝光临</p>
+        </div>
+      </section>
+    </main>
+
+    <main class="app-shell" id="appShell" hidden>
+      <header class="topbar glass-strip">
+        <div>
+          <span class="eyebrow">FALL 2026</span>
+          <h1>My Semester</h1>
+        </div>
+        <div class="today-chip" id="todayChip"></div>
+      </header>
+
+      <section class="workspace">
+        <aside class="sidebar glass-panel">
+          <div class="sidebar-heading">
+            <div>
+              <span class="eyebrow">WORKSPACE</span>
+              <h2>任务列表</h2>
+            </div>
+            <button class="icon-button" id="addTaskButton" type="button" title="添加任务" aria-label="添加任务">+</button>
+          </div>
+          <nav class="task-list" id="taskList" aria-label="任务列表"></nav>
+          <div class="sidebar-quote">
+            <span aria-hidden="true">♥</span>
+            <p>Make a little room for joy.</p>
+          </div>
+        </aside>
+
+        <section class="content-panel glass-panel" id="contentPanel">
+          <div class="schedule-view" id="scheduleView">
+            <div class="content-heading">
+              <div>
+                <span class="eyebrow">WEEKLY OVERVIEW</span>
+                <h2>课程表</h2>
+              </div>
+              <span class="semester-pill">Aug 27 – Dec 17</span>
+            </div>
+
+            <div class="schedule-scroll" role="region" aria-label="每周课程表" tabindex="0">
+              <div class="schedule-grid">
+                <div class="time-head">TIME</div>
+                <div class="day-head"><strong>周一</strong><span>MON</span></div>
+                <div class="day-head"><strong>周二</strong><span>TUE</span></div>
+                <div class="day-head"><strong>Wed</strong><span>星期三</span></div>
+                <div class="day-head"><strong>Thu</strong><span>星期四</span></div>
+                <div class="day-head"><strong>Fri</strong><span>星期五</span></div>
+
+                <div class="time-mark time-0830">08:30</div>
+                <div class="time-mark time-1000">10:00</div>
+                <div class="time-mark time-1230">12:30</div>
+                <div class="time-mark time-1330">13:30</div>
+                <div class="time-mark time-1500">15:00</div>
+
+                <article class="course literature mon morning">
+                  <span class="course-code">ENGL 130</span>
+                  <h3>American Literature Before 1900</h3>
+                  <p>08:30 – 09:20</p>
+                  <small>Barney-Davis Hall 215</small>
+                </article>
+                <article class="course micro mon midday">
+                  <span class="course-code">ECON 102</span>
+                  <h3>Introductory Microeconomics</h3>
+                  <p>12:30 – 13:20</p>
+                  <small>Higley Hall 223</small>
+                </article>
+                <article class="course myths tue morning-long">
+                  <span class="course-code">AGRS 121</span>
+                  <h3>Ancient Myths</h3>
+                  <p>08:30 – 09:50</p>
+                  <small>Talbot Hall 222</small>
+                </article>
+                <article class="course psych tue afternoon">
+                  <span class="course-code">PSYC 230</span>
+                  <h3>Organizational Psychology</h3>
+                  <p>13:30 – 14:50</p>
+                  <small>Knapp Hall 403</small>
+                </article>
+                <article class="course literature wed morning">
+                  <span class="course-code">ENGL 130</span>
+                  <h3>American Literature Before 1900</h3>
+                  <p>08:30 – 09:20</p>
+                  <small>Barney-Davis Hall 215</small>
+                </article>
+                <article class="course micro wed midday">
+                  <span class="course-code">ECON 102</span>
+                  <h3>Introductory Microeconomics</h3>
+                  <p>12:30 – 13:20</p>
+                  <small>Higley Hall 223</small>
+                </article>
+                <article class="course myths thu morning-long">
+                  <span class="course-code">AGRS 121</span>
+                  <h3>Ancient Myths</h3>
+                  <p>08:30 – 09:50</p>
+                  <small>Talbot Hall 222</small>
+                </article>
+                <article class="course psych thu afternoon">
+                  <span class="course-code">PSYC 230</span>
+                  <h3>Organizational Psychology</h3>
+                  <p>13:30 – 14:50</p>
+                  <small>Knapp Hall 403</small>
+                </article>
+                <article class="course literature fri morning">
+                  <span class="course-code">ENGL 130</span>
+                  <h3>American Literature Before 1900</h3>
+                  <p>08:30 – 09:20</p>
+                  <small>Barney-Davis Hall 215</small>
+                </article>
+                <article class="course micro fri midday">
+                  <span class="course-code">ECON 102</span>
+                  <h3>Introductory Microeconomics</h3>
+                  <p>12:30 – 13:20</p>
+                  <small>Higley Hall 223</small>
+                </article>
+              </div>
+            </div>
+
+            <div class="course-legend" aria-label="课程图例">
+              <span><i class="legend-dot myths-dot"></i>Ancient Myths</span>
+              <span><i class="legend-dot micro-dot"></i>Microeconomics</span>
+              <span><i class="legend-dot literature-dot"></i>Literature</span>
+              <span><i class="legend-dot psych-dot"></i>Psychology</span>
+            </div>
+          </div>
+
+          <div class="notes-view" id="notesView" hidden>
+            <div class="content-heading">
+              <div>
+                <span class="eyebrow">DAILY NOTES</span>
+                <h2 id="noteViewTitle">每日事项</h2>
+              </div>
+              <span class="save-state" id="saveState">尚未保存</span>
+            </div>
+            <form id="noteForm" class="note-form">
+              <label class="field note-title-field">
+                <span>标题</span>
+                <input id="noteTitle" type="text" placeholder="今天要完成什么？" maxlength="80" />
+              </label>
+              <label class="field note-content-field">
+                <span>内容</span>
+                <textarea id="noteContent" placeholder="写下想记住的事情……" maxlength="4000"></textarea>
+              </label>
+              <div class="note-actions">
+                <button class="secondary-button danger-button" id="deleteTaskButton" type="button">删除任务</button>
+                <button class="primary-button save-button" id="saveNoteButton" type="button"><span>保存</span><span aria-hidden="true">✓</span></button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="task-dialog glass-panel" id="taskDialog">
+      <form method="dialog" id="taskDialogForm">
+        <div class="dialog-heading">
+          <div>
+            <span class="eyebrow">NEW ITEM</span>
+            <h2>添加目标</h2>
+          </div>
+          <button class="icon-button" id="closeTaskDialog" type="button" aria-label="关闭" title="关闭">×</button>
+        </div>
+        <label class="field">
+          <span>目标名称</span>
+          <input id="newTaskName" type="text" maxlength="30" placeholder="例如：阅读清单" />
+        </label>
+        <button class="primary-button" id="confirmAddTask" type="button"><span>添加</span><span aria-hidden="true">+</span></button>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+    <script>main([]);</script>
+  </body>
+</html>

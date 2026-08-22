@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Java for Cloudflare",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.tools\\apache-maven-3.9.11\\bin\\mvn.cmd",
+      "args": ["package"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$javac"]
+    },
+    {
+      "label": "Preview with Java",
+      "type": "shell",
+      "command": "java",
+      "args": [
+        "--add-modules",
+        "jdk.httpserver",
+        "server/StaticServer.java",
+        "dist",
+        "4173"
+      ],
+      "dependsOn": "Build Java for Cloudflare",
+      "problemMatcher": []
+    }
+  ]
+}
